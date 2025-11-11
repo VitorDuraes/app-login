@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-login
+  labels:
+    app: app-login
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: app-login
+  template:
+    metadata:
+      labels:
+        app: app-login
+  spec:
+    containers:
+      - name: app-login
+        image: nginx:latest
+        ports:
+          - containerPort: 80
+        env:
+          - name: POD_NAME
+            valueFrom:
+              fieldRef:
+                fieldPath: metadata.name
